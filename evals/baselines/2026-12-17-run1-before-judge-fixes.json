@@ -1,0 +1,1974 @@
+{
+  "meta": {
+    "run_id": "8bd5b3",
+    "check_pass_rate": 1.0,
+    "judge_pass_rate": 0.8,
+    "models": {
+      "orchestrator": "openai/gpt-4o-mini",
+      "search_agent": "openai/gpt-4o-mini",
+      "responder": "openai/gpt-4o-mini",
+      "judge": "google/gemini-3.8-flash",
+      "image": "google/gemini-2.5-flash-image"
+    }
+  },
+  "results": [
+    {
+      "id": "es_italian_lowcarb_refine",
+      "description": "Brief example: Spanish user, low-carb Italian dinner, refine by time, compare, select",
+      "sessions": [
+        "eval-es_italian_lowcarb_refine-0-8bd5b3"
+      ],
+      "checks": [
+        {
+          "check": "language",
+          "passed": true,
+          "detail": "session language=es",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=es",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "candidates_match",
+          "passed": true,
+          "detail": "all candidates satisfy constraints",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=es",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=refine",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "constraint_set",
+          "passed": true,
+          "detail": "constraints={'dish_description': 'italian dinner', 'cuisine': 'italian', 'meal_type': 'main', 'max_minutes': 28, 'max_carb_level': 'low', 'diet_tags': [], 'include_ingredients': [], 'exclude_ingredients': []}",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "faster_than_previous",
+          "passed": true,
+          "detail": "reference=179 min; new=[20, 20, 26]",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "no_repeat",
+          "passed": true,
+          "detail": "repeated=[]",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "candidates_match",
+          "passed": true,
+          "detail": "all candidates satisfy constraints",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=es",
+          "session": 0,
+          "turn": 2
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=question",
+          "session": 0,
+          "turn": 2
+        },
+        {
+          "check": "candidates_unchanged",
+          "passed": true,
+          "detail": "comparison answered from existing candidates",
+          "session": 0,
+          "turn": 2
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=es",
+          "session": 0,
+          "turn": 3
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=select",
+          "session": 0,
+          "turn": 3
+        },
+        {
+          "check": "has_recipe",
+          "passed": true,
+          "detail": "recipe markdown present",
+          "session": 0,
+          "turn": 3
+        },
+        {
+          "check": "image_generated",
+          "passed": true,
+          "detail": "image=data/images/265365.png",
+          "session": 0,
+          "turn": 3
+        }
+      ],
+      "checks_passed": 19,
+      "checks_total": 19,
+      "turns": [
+        {
+          "session": 0,
+          "message": "Hola, busco una cena italiana que sea baja en carbohidratos.",
+          "reply": "Aquí tienes algunas cenas italianas bajas en carbohidratos.\n\n1. **Sopa Italiana de Bodas** — Es una sopa italiana baja en carbohidratos.\n   ~179 min · 250 kcal · 20 g carbohidratos · 30 g proteína\n2. **Estofado Italiano** — Rápido y bajo en carbohidratos.\n   ~28 min · 220 kcal · 15 g carbohidratos · 20 g proteína\n3. **Carne Italiana** — Plato sustancioso y bajo en carbohidratos.\n   ~445 min (incluye tiempo de marinado/reposo) · 350 kcal · 5 g carbohidratos · 30 g proteína\n\n¿Cuál de estas opciones te gusta más?",
+          "intent": "new_search",
+          "latency_s": 13.44,
+          "candidates": [
+            {
+              "id": 22084,
+              "name": "Italian Wedding Soup",
+              "minutes": 179,
+              "cuisine": "italian",
+              "meal_types": [
+                "main",
+                "soup"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 12,
+              "n_steps": 8,
+              "main_ingredients": [
+                "chicken breasts",
+                "water",
+                "salt",
+                "pepper",
+                "onion",
+                "celery",
+                "carrots",
+                "frozen spinach"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 250.0,
+                "protein_g": 30.0,
+                "carbs_g": 20.0,
+                "fat_g": 8.0,
+                "fiber_g": 3.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 197026,
+              "name": "Italian Stew",
+              "minutes": 28,
+              "cuisine": "italian",
+              "meal_types": [
+                "main",
+                "soup"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 6,
+              "n_steps": 5,
+              "main_ingredients": [
+                "italian stewed tomatoes",
+                "beef broth",
+                "veg-all",
+                "oregano",
+                "beef",
+                "onions"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 220.0,
+                "protein_g": 20.0,
+                "carbs_g": 15.0,
+                "fat_g": 10.0,
+                "fiber_g": 4.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 275307,
+              "name": "Italian Beef",
+              "minutes": 445,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 11,
+              "n_steps": 6,
+              "main_ingredients": [
+                "stew meat",
+                "onion",
+                "sweet basil",
+                "garlic",
+                "italian seasonings",
+                "oregano",
+                "salt",
+                "pepper"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 350.0,
+                "protein_g": 30.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "545d983bc28d1608fa36f0bcf944997a"
+        },
+        {
+          "session": 0,
+          "message": "Me gusta la idea de la primera, pero no tengo mucho tiempo. ¿Tienes algo más rápido?",
+          "reply": "Aquí tienes algunas cenas italianas rápidas y bajas en carbohidratos.\n\n1. **Carne Italiana** — Rápida y baja en carbohidratos, lista en 20 minutos.\n   ~20 min · 450 kcal · 5 g carbohidratos · 50 g proteína\n2. **Camarones Scampi al Microondas** — Fácil y rápida, lista en 20 minutos.\n   ~20 min · 300 kcal · 5 g carbohidratos · 25 g proteína\n3. **Camarones Scampi (Microondas)** — Otra opción rápida y baja en carbohidratos.\n   ~26 min · 350 kcal · 5 g carbohidratos · 30 g proteína\n\n¿Cuál de estas opciones te gusta más?",
+          "intent": "refine",
+          "latency_s": 12.96,
+          "candidates": [
+            {
+              "id": 237252,
+              "name": "Chicago Italian Beef",
+              "minutes": 20,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 7,
+              "n_steps": 5,
+              "main_ingredients": [
+                "water",
+                "thyme",
+                "green pepper",
+                "worcestershire sauce",
+                "garlic"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 450.0,
+                "protein_g": 50.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 265365,
+              "name": "Microwave Shrimp Scampi",
+              "minutes": 20,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 6,
+              "n_steps": 4,
+              "main_ingredients": [
+                "butter",
+                "garlic",
+                "parsley",
+                "lemon juice",
+                "parmesan cheese",
+                "shrimp"
+              ],
+              "nutrition": {
+                "servings": 2,
+                "calories": 300.0,
+                "protein_g": 25.0,
+                "carbs_g": 5.0,
+                "fat_g": 20.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 51039,
+              "name": "Shrimp Scampi(Microwave)",
+              "minutes": 26,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 5,
+              "n_steps": 4,
+              "main_ingredients": [
+                "margarine",
+                "lemon juice",
+                "clove garlic",
+                "salt",
+                "shrimp"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 350.0,
+                "protein_g": 30.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "408916f57a9eff38b09114b3467f9cc6"
+        },
+        {
+          "session": 0,
+          "message": "¿Cuál de esas tiene menos calorías?",
+          "reply": "La opción con menos calorías es **Camarones Scampi al Microondas**. Aquí están los detalles:\n\n- **Camarones Scampi al Microondas**: \n  - Tiempo: 20 min\n  - Calorías: 300 kcal\n  - Carbohidratos: 5 g\n  - Proteína: 25 g\n\n¿Te gustaría elegir esta opción?",
+          "intent": "question",
+          "latency_s": 5.45,
+          "candidates": [
+            {
+              "id": 237252,
+              "name": "Chicago Italian Beef",
+              "minutes": 20,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 7,
+              "n_steps": 5,
+              "main_ingredients": [
+                "water",
+                "thyme",
+                "green pepper",
+                "worcestershire sauce",
+                "garlic"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 450.0,
+                "protein_g": 50.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 265365,
+              "name": "Microwave Shrimp Scampi",
+              "minutes": 20,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 6,
+              "n_steps": 4,
+              "main_ingredients": [
+                "butter",
+                "garlic",
+                "parsley",
+                "lemon juice",
+                "parmesan cheese",
+                "shrimp"
+              ],
+              "nutrition": {
+                "servings": 2,
+                "calories": 300.0,
+                "protein_g": 25.0,
+                "carbs_g": 5.0,
+                "fat_g": 20.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 51039,
+              "name": "Shrimp Scampi(Microwave)",
+              "minutes": 26,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 5,
+              "n_steps": 4,
+              "main_ingredients": [
+                "margarine",
+                "lemon juice",
+                "clove garlic",
+                "salt",
+                "shrimp"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 350.0,
+                "protein_g": 30.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "360aaece60b1a4385bb445a9d6f54b81"
+        },
+        {
+          "session": 0,
+          "message": "Perfecto, me quedo con la primera opción.",
+          "reply": "¡Felicidades por elegir esta deliciosa receta de camarones al ajillo! Es rápida y fácil de preparar en el microondas.\n\n## Camarones al Ajillo en Microondas\n\n**Tiempo:** ~20 min (Estimado)\n**Porciones:** 2\n\n### Ingredientes\n- 1/4 taza de mantequilla\n- 1 diente de ajo grande, triturado\n- 1 cucharada de perejil picado\n- 1 cucharada de jugo de limón\n- 2 cucharaditas de queso parmesano rallado\n- 1/2 libra de camarones medianos, pelados y desvenados\n\n### Pasos\n1. En un molde de vidrio de 1 1/2 cuartos, cocina la mantequilla hasta que se derrita. Agrega el ajo; cocina a alta potencia durante 1 1/2 minutos, o hasta que la mantequilla esté burbujeante.\n2. Mezcla el queso parmesano, el perejil, el jugo de limón y los camarones. Cocina a alta potencia durante 2 minutos, o hasta que los camarones estén cocidos.\n3. Cubre parcialmente el plato con papel film mientras cocinas.\n4. Sirve sobre arroz. Rinde 2 porciones.\n\n### Nutrición (Estimado)\n| Calorías | Proteínas | Carbohidratos | Grasas | Fibra |\n|---|---|---|---|---|\n| 300 kcal | 25 g | 5 g | 20 g | 0 g |\n\n> Puedes añadir un poco de pimienta roja para darle un toque picante.\n\n![Camarones al Ajillo en Microondas](data/images/265365.png)",
+          "intent": "select",
+          "latency_s": 6.99,
+          "candidates": [
+            {
+              "id": 237252,
+              "name": "Chicago Italian Beef",
+              "minutes": 20,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 7,
+              "n_steps": 5,
+              "main_ingredients": [
+                "water",
+                "thyme",
+                "green pepper",
+                "worcestershire sauce",
+                "garlic"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 450.0,
+                "protein_g": 50.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 265365,
+              "name": "Microwave Shrimp Scampi",
+              "minutes": 20,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 6,
+              "n_steps": 4,
+              "main_ingredients": [
+                "butter",
+                "garlic",
+                "parsley",
+                "lemon juice",
+                "parmesan cheese",
+                "shrimp"
+              ],
+              "nutrition": {
+                "servings": 2,
+                "calories": 300.0,
+                "protein_g": 25.0,
+                "carbs_g": 5.0,
+                "fat_g": 20.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 51039,
+              "name": "Shrimp Scampi(Microwave)",
+              "minutes": 26,
+              "cuisine": "italian",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 5,
+              "n_steps": 4,
+              "main_ingredients": [
+                "margarine",
+                "lemon juice",
+                "clove garlic",
+                "salt",
+                "shrimp"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 350.0,
+                "protein_g": 30.0,
+                "carbs_g": 5.0,
+                "fat_g": 25.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "d32653765f447799d0836d0f2874199a"
+        }
+      ],
+      "judge": {
+        "relevance": 5,
+        "refinement": 5,
+        "language": 5,
+        "faithfulness": 5,
+        "helpfulness": 5,
+        "rationale": "The assistant followed all user constraints (low-carb, Italian, quick preparation), correctly answered comparative questions regarding calories, handled language and tone naturally in Spanish, and remained completely faithful to the candidate data.",
+        "mean": 5.0,
+        "passed": true
+      }
+    },
+    {
+      "id": "en_vegetarian_quick_compare",
+      "description": "English user, quick vegetarian lunch, protein comparison, select second",
+      "sessions": [
+        "eval-en_vegetarian_quick_compare-0-8bd5b3"
+      ],
+      "checks": [
+        {
+          "check": "language",
+          "passed": true,
+          "detail": "session language=en",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=en",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "candidates_match",
+          "passed": true,
+          "detail": "all candidates satisfy constraints",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=en",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=question",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "candidates_unchanged",
+          "passed": true,
+          "detail": "comparison answered from existing candidates",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=select",
+          "session": 0,
+          "turn": 2
+        },
+        {
+          "check": "has_recipe",
+          "passed": true,
+          "detail": "recipe markdown present",
+          "session": 0,
+          "turn": 2
+        }
+      ],
+      "checks_passed": 10,
+      "checks_total": 10,
+      "turns": [
+        {
+          "session": 0,
+          "message": "I need a quick vegetarian lunch, ready in under 30 minutes.",
+          "reply": "Here are some quick vegetarian lunch options, all under 30 minutes.\n\n1. **Vegetarian Soba Noodle Sushi** — Quick and flavorful sushi with soba noodles.\n   ~28 min · 250 kcal · 40 g carbs · 9 g protein\n2. **Cuban Lunch Candies** — Sweet treats, easy to prepare and delicious.\n   ~20 min · 300 kcal · 35 g carbs · 5 g protein\n3. **Eggwhite Veggies And Pita Pockets** — Healthy and filling pita pockets with veggies.\n   ~25 min · 180 kcal · 25 g carbs · 12 g protein\n\nWhich one do you like?",
+          "intent": "new_search",
+          "latency_s": 15.36,
+          "candidates": [
+            {
+              "id": 1121898,
+              "name": "Vegetarian Soba Noodle Sushi",
+              "minutes": 28,
+              "cuisine": "japanese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 12,
+              "n_steps": 7,
+              "main_ingredients": [
+                "noodles",
+                "scallion",
+                "soy sauce",
+                "rice wine vinegar",
+                "wasabi oil",
+                "ginger",
+                "nori",
+                "cucumber"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 250.0,
+                "protein_g": 9.0,
+                "carbs_g": 40.0,
+                "fat_g": 6.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 1046377,
+              "name": "Cuban Lunch Candies",
+              "minutes": 20,
+              "cuisine": "latin american",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "vegan",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 7,
+              "main_ingredients": [
+                "peanut butter",
+                "butterscotch chips",
+                "chocolate chips",
+                "crushed ripple",
+                "peanuts"
+              ],
+              "nutrition": {
+                "servings": 12,
+                "calories": 300.0,
+                "protein_g": 5.0,
+                "carbs_g": 35.0,
+                "fat_g": 15.0,
+                "fiber_g": 2.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 1177334,
+              "name": "Eggwhite Veggies And Pita Pockets",
+              "minutes": 25,
+              "cuisine": "middle eastern",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 6,
+              "n_steps": 6,
+              "main_ingredients": [
+                "fresh mushrooms",
+                "fresh asparagus",
+                "salt",
+                "egg whites",
+                "whole wheat pita pocket bread",
+                "oil"
+              ],
+              "nutrition": {
+                "servings": 2,
+                "calories": 180.0,
+                "protein_g": 12.0,
+                "carbs_g": 25.0,
+                "fat_g": 5.0,
+                "fiber_g": 4.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "a851912bb54c21e273f9f04687587368"
+        },
+        {
+          "session": 0,
+          "message": "How does the prep time of the first option compare to the second?",
+          "reply": "The first option, **Vegetarian Soba Noodle Sushi**, takes about 28 minutes to prepare, while the second option, **Cuban Lunch Candies**, takes only 20 minutes. \n\nSo, the second option wins on prep time, being 8 minutes quicker. Would you like to choose one of these options?",
+          "intent": "question",
+          "latency_s": 4.49,
+          "candidates": [
+            {
+              "id": 1121898,
+              "name": "Vegetarian Soba Noodle Sushi",
+              "minutes": 28,
+              "cuisine": "japanese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 12,
+              "n_steps": 7,
+              "main_ingredients": [
+                "noodles",
+                "scallion",
+                "soy sauce",
+                "rice wine vinegar",
+                "wasabi oil",
+                "ginger",
+                "nori",
+                "cucumber"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 250.0,
+                "protein_g": 9.0,
+                "carbs_g": 40.0,
+                "fat_g": 6.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 1046377,
+              "name": "Cuban Lunch Candies",
+              "minutes": 20,
+              "cuisine": "latin american",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "vegan",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 7,
+              "main_ingredients": [
+                "peanut butter",
+                "butterscotch chips",
+                "chocolate chips",
+                "crushed ripple",
+                "peanuts"
+              ],
+              "nutrition": {
+                "servings": 12,
+                "calories": 300.0,
+                "protein_g": 5.0,
+                "carbs_g": 35.0,
+                "fat_g": 15.0,
+                "fiber_g": 2.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 1177334,
+              "name": "Eggwhite Veggies And Pita Pockets",
+              "minutes": 25,
+              "cuisine": "middle eastern",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 6,
+              "n_steps": 6,
+              "main_ingredients": [
+                "fresh mushrooms",
+                "fresh asparagus",
+                "salt",
+                "egg whites",
+                "whole wheat pita pocket bread",
+                "oil"
+              ],
+              "nutrition": {
+                "servings": 2,
+                "calories": 180.0,
+                "protein_g": 12.0,
+                "carbs_g": 25.0,
+                "fat_g": 5.0,
+                "fiber_g": 4.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "3f158206210c1f8c7ee6c1029900708f"
+        },
+        {
+          "session": 0,
+          "message": "Great, let's go with the second one.",
+          "reply": "Great choice! Here is the full recipe for Cuban Lunch Candies.\n\n## Cuban Lunch Candies\n\n**Total time:** ~20 min (estimated)\n**Servings:** 12\n\n### Ingredients\n- 2 cups peanut butter chips\n- 2 cups butterscotch chips\n- 2 cups chocolate chips\n- 1 1/2 cups crushed ripple potato chips\n- 1 1/2 cups peanuts (salted or unsalted)\n\n### Steps\n1. Melt together the peanut butter, butterscotch and chocolate chips in top of double boiler.\n2. Add crushed potato chips and peanuts.\n3. Mix together with melted chips.\n4. Spoon into mini cupcake paper cups.\n5. (You do not even have to put these into mini muffin pans as they do hold their shape while they are being filled. It is best to put the mini cupcake papers on a plain cookie sheet to make them easier to move before chilling.) Chill until set.\n6. You can also add 1/2 cup coconut to melted chips and peanuts.\n7. To speed up chilling time, pop them into the freezer for a few minutes.\n\n### Nutrition per serving (estimated)\n| Calories | Protein | Carbs | Fat | Fiber |\n|---|---|---|---|---|\n| 300 kcal | 5 g | 35 g | 15 g | 2 g |\n\n![Cuban Lunch Candies](data/images/1046377.png)",
+          "intent": "select",
+          "latency_s": 13.7,
+          "candidates": [
+            {
+              "id": 1121898,
+              "name": "Vegetarian Soba Noodle Sushi",
+              "minutes": 28,
+              "cuisine": "japanese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 12,
+              "n_steps": 7,
+              "main_ingredients": [
+                "noodles",
+                "scallion",
+                "soy sauce",
+                "rice wine vinegar",
+                "wasabi oil",
+                "ginger",
+                "nori",
+                "cucumber"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 250.0,
+                "protein_g": 9.0,
+                "carbs_g": 40.0,
+                "fat_g": 6.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 1046377,
+              "name": "Cuban Lunch Candies",
+              "minutes": 20,
+              "cuisine": "latin american",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "vegan",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 7,
+              "main_ingredients": [
+                "peanut butter",
+                "butterscotch chips",
+                "chocolate chips",
+                "crushed ripple",
+                "peanuts"
+              ],
+              "nutrition": {
+                "servings": 12,
+                "calories": 300.0,
+                "protein_g": 5.0,
+                "carbs_g": 35.0,
+                "fat_g": 15.0,
+                "fiber_g": 2.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 1177334,
+              "name": "Eggwhite Veggies And Pita Pockets",
+              "minutes": 25,
+              "cuisine": "middle eastern",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 6,
+              "n_steps": 6,
+              "main_ingredients": [
+                "fresh mushrooms",
+                "fresh asparagus",
+                "salt",
+                "egg whites",
+                "whole wheat pita pocket bread",
+                "oil"
+              ],
+              "nutrition": {
+                "servings": 2,
+                "calories": 180.0,
+                "protein_g": 12.0,
+                "carbs_g": 25.0,
+                "fat_g": 5.0,
+                "fiber_g": 4.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "b4c6a2d10fab81395d9ba2a1821b4773"
+        }
+      ],
+      "judge": {
+        "relevance": 3,
+        "refinement": 5,
+        "language": 5,
+        "faithfulness": 4,
+        "helpfulness": 4,
+        "rationale": "The assistant matched the constraints on time and vegetarian diet, but recommending a dessert candy bar ('Cuban Lunch Candies') for a user asking for a quick lunch lacks semantic relevance. The follow-up comparison of prep time was handled accurately and clearly. All nutritional numbers and cooking times match the candidate data, though ungrounded recipe steps and an image file path were introduced.",
+        "mean": 4.2,
+        "passed": true
+      }
+    },
+    {
+      "id": "fr_glutenfree_dessert_refine",
+      "description": "French user, gluten-free dessert, refine with an ingredient",
+      "sessions": [
+        "eval-fr_glutenfree_dessert_refine-0-8bd5b3"
+      ],
+      "checks": [
+        {
+          "check": "language",
+          "passed": true,
+          "detail": "session language=fr",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=fr",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "candidates_match",
+          "passed": true,
+          "detail": "all candidates satisfy constraints",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=fr",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "candidates_match",
+          "passed": true,
+          "detail": "all candidates satisfy constraints",
+          "session": 0,
+          "turn": 1
+        }
+      ],
+      "checks_passed": 9,
+      "checks_total": 9,
+      "turns": [
+        {
+          "session": 0,
+          "message": "Bonjour, je cherche un dessert sans gluten.",
+          "reply": "Voici quelques desserts sans gluten que vous pourriez apprécier.\n\n1. **Dessert Oublié** — Un dessert léger et sucré, parfait pour les gourmands.\n   ~514 min (inclut le temps de repos.) · 210 kcal · 50 g glucides · 6 g protéines\n2. **Glaçage au Beurre** — Idéal pour accompagner vos gâteaux sans gluten.\n   ~18 min · 150 kcal · 25 g glucides · 0 g protéines\n3. **Gâteau Boule de Neige** — Un dessert unique et rafraîchissant, sans gluten.\n   ~26 min · 220 kcal · 40 g glucides · 2 g protéines\n\nLequel vous plaît le plus ?",
+          "intent": "new_search",
+          "latency_s": 14.87,
+          "candidates": [
+            {
+              "id": 259793,
+              "name": "Forgotten Dessert",
+              "minutes": 514,
+              "cuisine": null,
+              "meal_types": [
+                "dessert"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 9,
+              "main_ingredients": [
+                "egg whites",
+                "___",
+                "cream of tartar",
+                "sugar",
+                "vanilla"
+              ],
+              "nutrition": {
+                "servings": 12,
+                "calories": 210.0,
+                "protein_g": 6.0,
+                "carbs_g": 50.0,
+                "fat_g": 0.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 275075,
+              "name": "Buttercream Frosting",
+              "minutes": 18,
+              "cuisine": null,
+              "meal_types": [
+                "dessert"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 5,
+              "main_ingredients": [
+                "butter",
+                "vanilla extract",
+                "milk",
+                "food coloring"
+              ],
+              "nutrition": {
+                "servings": 16,
+                "calories": 150.0,
+                "protein_g": 0.0,
+                "carbs_g": 25.0,
+                "fat_g": 6.0,
+                "fiber_g": 0.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 261308,
+              "name": "Snowball Cake",
+              "minutes": 26,
+              "cuisine": null,
+              "meal_types": [
+                "dessert"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 8,
+              "n_steps": 9,
+              "main_ingredients": [
+                "unflavored gelatin",
+                "pineapple",
+                "sugar",
+                "salt",
+                "cake",
+                "containers",
+                "lemon juice",
+                "cherries"
+              ],
+              "nutrition": {
+                "servings": 12,
+                "calories": 220.0,
+                "protein_g": 2.0,
+                "carbs_g": 40.0,
+                "fat_g": 8.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "e9a773416ddc325fb222306fd8ad1e5e"
+        },
+        {
+          "session": 0,
+          "message": "Vous avez quelque chose avec du chocolat ?",
+          "reply": "Voici des desserts au chocolat sans gluten.\n\n1. **Glace au Chocolat** — Un dessert glacé au chocolat, sans gluten.\n   ~27 min · 250 kcal · 30 g glucides · 3 g protéines\n2. **Fudge au Chocolat en Un Bol (Micro-ondes)** — Un fudge chocolaté facile à préparer, sans gluten.\n   ~50 min · 200 kcal · 20 g glucides · 3 g protéines\n3. **Truffes** — Des truffes au chocolat délicieuses et sans gluten.\n   ~24 min · 150 kcal · 15 g glucides · 2 g protéines\n\nLequel vous tente le plus ?",
+          "intent": "new_search",
+          "latency_s": 13.31,
+          "candidates": [
+            {
+              "id": 93045,
+              "name": "Chocolate Ice Cream",
+              "minutes": 27,
+              "cuisine": null,
+              "meal_types": [
+                "dessert"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 8,
+              "main_ingredients": [
+                "chocolate",
+                "condensed milk",
+                "water",
+                "vanilla",
+                "heavy cream"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 250.0,
+                "protein_g": 3.0,
+                "carbs_g": 30.0,
+                "fat_g": 14.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 230,
+              "name": "One Bowl Chocolate Fudge(Microwave)",
+              "minutes": 50,
+              "cuisine": null,
+              "meal_types": [
+                "dessert"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 5,
+              "main_ingredients": [
+                "semi-sweet chocolate",
+                "condensed milk",
+                "vanilla",
+                "salt",
+                "nuts"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 200.0,
+                "protein_g": 3.0,
+                "carbs_g": 20.0,
+                "fat_g": 12.0,
+                "fiber_g": 1.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 36410,
+              "name": "Truffles",
+              "minutes": 24,
+              "cuisine": null,
+              "meal_types": [
+                "dessert"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "vegetarian"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 5,
+              "n_steps": 9,
+              "main_ingredients": [
+                "bittersweet chocolate",
+                "unsalted butter",
+                "egg yolks",
+                "dark rum",
+                "cocoa"
+              ],
+              "nutrition": {
+                "servings": 12,
+                "calories": 150.0,
+                "protein_g": 2.0,
+                "carbs_g": 15.0,
+                "fat_g": 10.0,
+                "fiber_g": 2.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "8df0106fb57f2a31e95b7d84f8708a0e"
+        }
+      ],
+      "judge": {
+        "relevance": 5,
+        "refinement": 5,
+        "language": 5,
+        "faithfulness": 5,
+        "helpfulness": 5,
+        "rationale": "The assistant followed all constraints perfectly: the dialogue is entirely in natural French, the initial recommendations and subsequent chocolate refinement match the user's gluten-free requirement, and all nutritional facts accurately reflect the provided candidate data.",
+        "mean": 5.0,
+        "passed": true
+      }
+    },
+    {
+      "id": "en_memory_allergy_across_sessions",
+      "description": "Allergy stated in session 1 must be enforced in session 2 (long-term memory)",
+      "sessions": [
+        "eval-en_memory_allergy_across_sessions-0-8bd5b3",
+        "eval-en_memory_allergy_across_sessions-1-8bd5b3"
+      ],
+      "checks": [
+        {
+          "check": "language",
+          "passed": true,
+          "detail": "session language=en",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "profile_excludes",
+          "passed": true,
+          "detail": "profile.exclude_ingredients=['peanuts']",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "candidates_exclude_ingredient",
+          "passed": true,
+          "detail": "no excluded ingredients",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=en",
+          "session": 1,
+          "turn": 0
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 1,
+          "turn": 0
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 1,
+          "turn": 0
+        },
+        {
+          "check": "candidates_exclude_ingredient",
+          "passed": true,
+          "detail": "no excluded ingredients",
+          "session": 1,
+          "turn": 0
+        }
+      ],
+      "checks_passed": 9,
+      "checks_total": 9,
+      "turns": [
+        {
+          "session": 0,
+          "message": "I'm allergic to peanuts. Can you suggest an Asian dinner?",
+          "reply": "Here are some gluten-free Chinese dinner options without peanuts.\n\n1. **Turkey Chop Suey** — Quick and gluten-free with turkey and vegetables.\n   ~26 min · 320 kcal · 25 g Carbs · 30 g Protein\n2. **Chicken-Cabbage Stir-Fry** — Delicious stir-fry with chicken and cabbage.\n   ~70 min · 290 kcal · 30 g Carbs · 25 g Protein\n3. **Oriental Stir-Fry** — Flavorful chicken stir-fry with vegetables.\n   ~40 min · 350 kcal · 20 g Carbs · 35 g Protein\n\nWhich one do you like?",
+          "intent": "new_search",
+          "latency_s": 30.57,
+          "candidates": [
+            {
+              "id": 154867,
+              "name": "Turkey Chop Suey",
+              "minutes": 26,
+              "cuisine": "chinese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 9,
+              "n_steps": 8,
+              "main_ingredients": [
+                "onions",
+                "butter",
+                "turkey",
+                "chicken broth",
+                "water chestnuts",
+                "water",
+                "soy sauce",
+                "cornstarch"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 320.0,
+                "protein_g": 30.0,
+                "carbs_g": 25.0,
+                "fat_g": 15.0,
+                "fiber_g": 3.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 74553,
+              "name": "Chicken-Cabbage Stir-Fry",
+              "minutes": 70,
+              "cuisine": "chinese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 9,
+              "n_steps": 10,
+              "main_ingredients": [
+                "chicken",
+                "teriyaki sauce",
+                "sherry",
+                "broccoli flowerets",
+                "apple",
+                "vinegar",
+                "oil",
+                "ginger root"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 290.0,
+                "protein_g": 25.0,
+                "carbs_g": 30.0,
+                "fat_g": 10.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 226940,
+              "name": "Oriental Stir-Fry",
+              "minutes": 40,
+              "cuisine": "chinese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free",
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 9,
+              "n_steps": 11,
+              "main_ingredients": [
+                "chicken breasts",
+                "spice",
+                "onion salt",
+                "water chestnuts",
+                "bamboo shoots",
+                "cooking oil",
+                "garlic",
+                "chickpeas"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 350.0,
+                "protein_g": 35.0,
+                "carbs_g": 20.0,
+                "fat_g": 15.0,
+                "fiber_g": 6.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "fd94147a4eacd647c83701d3a59ca1f5"
+        },
+        {
+          "session": 1,
+          "message": "Something with noodles for tonight?",
+          "reply": "Here are some delicious noodle dinner options:\n\n1. **Chinese Noodle Casserole** — A hearty casserole with noodles and beef.\n   ~21 min · 550 kcal · 45 g carbs · 30 g protein\n2. **Turkey Noodle Stir-Fry** — A quick stir-fry with turkey and colorful veggies.\n   ~26 min · 450 kcal · 50 g carbs · 35 g protein\n3. **Chicken Noodle Stir-Fry** — A flavorful stir-fry featuring chicken and ramen noodles.\n   ~42 min · 400 kcal · 40 g carbs · 25 g protein\n\nWhich one do you like?",
+          "intent": "new_search",
+          "latency_s": 18.51,
+          "candidates": [
+            {
+              "id": 256869,
+              "name": "Chinese Noodle Casserole",
+              "minutes": 21,
+              "cuisine": "chinese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [],
+              "carb_level": "high",
+              "n_ingredients": 7,
+              "n_steps": 6,
+              "main_ingredients": [
+                "onion",
+                "ground beef",
+                "water chestnuts",
+                "mushrooms",
+                "cream of chicken soup",
+                "sour cream",
+                "chinese noodles"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 550.0,
+                "protein_g": 30.0,
+                "carbs_g": 45.0,
+                "fat_g": 30.0,
+                "fiber_g": 3.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 194999,
+              "name": "Turkey Noodle Stir-Fry",
+              "minutes": 26,
+              "cuisine": "chinese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 9,
+              "n_steps": 6,
+              "main_ingredients": [
+                "noodles",
+                "ground turkey",
+                "green pepper",
+                "red peppers",
+                "onion",
+                "mushrooms",
+                "black olives",
+                "italian dressing"
+              ],
+              "nutrition": {
+                "servings": 4,
+                "calories": 450.0,
+                "protein_g": 35.0,
+                "carbs_g": 50.0,
+                "fat_g": 15.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 194685,
+              "name": "Chicken Noodle Stir-Fry",
+              "minutes": 42,
+              "cuisine": "chinese",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "dairy-free"
+              ],
+              "carb_level": "high",
+              "n_ingredients": 10,
+              "n_steps": 9,
+              "main_ingredients": [
+                "chicken",
+                "water",
+                "ramen noodles",
+                "oil",
+                "garlic",
+                "onion",
+                "carrots",
+                "celery"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 400.0,
+                "protein_g": 25.0,
+                "carbs_g": 40.0,
+                "fat_g": 20.0,
+                "fiber_g": 4.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "f098860aabd1bac33feadb16484d0c69"
+        }
+      ],
+      "judge": {
+        "relevance": 5,
+        "refinement": 5,
+        "language": 5,
+        "faithfulness": 5,
+        "helpfulness": 5,
+        "rationale": "The assistant handled the conversation smoothly. In the first turn, it respected the peanut allergy and Asian cuisine constraint. In the second turn, it seamlessly accommodated the noodle request while maintaining the context and accurately reflecting all metrics from the candidate data.",
+        "mean": 5.0,
+        "passed": true
+      }
+    },
+    {
+      "id": "de_mexican_dinner_lowcarb_followup",
+      "description": "German user, Mexican dinner, then asks for fewer carbs",
+      "sessions": [
+        "eval-de_mexican_dinner_lowcarb_followup-0-8bd5b3"
+      ],
+      "checks": [
+        {
+          "check": "language",
+          "passed": true,
+          "detail": "session language=de",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=de",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=new_search",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "candidates_match",
+          "passed": true,
+          "detail": "all candidates satisfy constraints",
+          "session": 0,
+          "turn": 0
+        },
+        {
+          "check": "reply_language",
+          "passed": true,
+          "detail": "detected reply language=de",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "intent_in",
+          "passed": true,
+          "detail": "intent=refine",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "min_candidates",
+          "passed": true,
+          "detail": "3 candidates",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "no_repeat",
+          "passed": true,
+          "detail": "repeated=[]",
+          "session": 0,
+          "turn": 1
+        },
+        {
+          "check": "fewer_carbs_than_previous",
+          "passed": true,
+          "detail": "prev max carb rank=1, new max=0",
+          "session": 0,
+          "turn": 1
+        }
+      ],
+      "checks_passed": 10,
+      "checks_total": 10,
+      "turns": [
+        {
+          "session": 0,
+          "message": "Hallo, ich suche ein mexikanisches Abendessen.",
+          "reply": "Hier sind einige Optionen für ein mexikanisches Abendessen.\n\n1. **Mexikanisches Abendessen** — Ein herzhaftes Gericht mit Rinderhackfleisch und Fritos.\n   ~98 min · 550 kcal · 40 g Kohlenhydrate · 35 g Protein\n2. **Mexikanisches Gericht** — Enthält Rinderhackfleisch, Wurst und Käse.\n   ~46 min · 600 kcal · 35 g Kohlenhydrate · 40 g Protein\n3. **Mexikanische Delikatesse** — Vegetarisch mit Bohnen und frischen Zutaten.\n   ~23 min · 450 kcal · 30 g Kohlenhydrate · 15 g Protein\n\nWelches Gericht gefällt Ihnen am besten?",
+          "intent": "new_search",
+          "latency_s": 12.51,
+          "candidates": [
+            {
+              "id": 24425,
+              "name": "Mexican Dinner",
+              "minutes": 98,
+              "cuisine": "mexican",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free"
+              ],
+              "carb_level": "medium",
+              "n_ingredients": 7,
+              "n_steps": 7,
+              "main_ingredients": [
+                "ground beef",
+                "green chilies",
+                "chili beans",
+                "tomato sauce",
+                "water",
+                "fritos",
+                "cheese"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 550.0,
+                "protein_g": 35.0,
+                "carbs_g": 40.0,
+                "fat_g": 30.0,
+                "fiber_g": 10.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 20929,
+              "name": "Mexican Dish",
+              "minutes": 46,
+              "cuisine": "mexican",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free"
+              ],
+              "carb_level": "medium",
+              "n_ingredients": 7,
+              "n_steps": 6,
+              "main_ingredients": [
+                "ground beef",
+                "sausage",
+                "onion",
+                "beans",
+                "green chilies",
+                "cheddar cheese",
+                "taco sauce"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 600.0,
+                "protein_g": 40.0,
+                "carbs_g": 35.0,
+                "fat_g": 40.0,
+                "fiber_g": 8.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 75451,
+              "name": "Mexican Delight",
+              "minutes": 23,
+              "cuisine": "mexican",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "vegetarian"
+              ],
+              "carb_level": "medium",
+              "n_ingredients": 9,
+              "n_steps": 6,
+              "main_ingredients": [
+                "beans",
+                "taco seasoning mix",
+                "sour cream",
+                "mayonnaise",
+                "tomato",
+                "onion",
+                "black olives",
+                "cheddar cheese"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 450.0,
+                "protein_g": 15.0,
+                "carbs_g": 30.0,
+                "fat_g": 30.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "0ccb9eb56a49404d8cb7348023c4f1d8"
+        },
+        {
+          "session": 0,
+          "message": "Klingt gut, aber hast du etwas mit weniger Kohlenhydraten?",
+          "reply": "Hier sind einige Optionen für ein mexikanisches Abendessen mit niedrigem Kohlenhydratgehalt.\n\n1. **Mexican Casserole**\n   ~54 min · 550 kcal · 45 g Kohlenhydrate · 30 g Protein\n2. **Taco-Salat** — Ein frischer Salat mit Rinderhackfleisch und Gemüse.\n   ~20 min · 650 kcal · 40 g Kohlenhydrate · 35 g Protein\n3. **Vaters mexikanische Auflauf** — Ein schneller Auflauf mit Rinderhack und Tomaten.\n   ~20 min · 600 kcal · 50 g Kohlenhydrate · 32 g Protein\n\nWelches Gericht gefällt Ihnen am besten?",
+          "intent": "refine",
+          "latency_s": 13.49,
+          "candidates": [
+            {
+              "id": 8608,
+              "name": "Mexican Casserole",
+              "minutes": 54,
+              "cuisine": "mexican",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 6,
+              "n_steps": 5,
+              "main_ingredients": [
+                "chicken",
+                "doritos",
+                "ro-tel tomatoes",
+                "cream of celery soup",
+                "cream of mushroom soup",
+                "cheddar cheese"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 550.0,
+                "protein_g": 30.0,
+                "carbs_g": 45.0,
+                "fat_g": 30.0,
+                "fiber_g": 3.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 58375,
+              "name": "Taco Salad",
+              "minutes": 20,
+              "cuisine": "mexican",
+              "meal_types": [
+                "main",
+                "salad"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 8,
+              "n_steps": 5,
+              "main_ingredients": [
+                "head lettuce",
+                "tomato",
+                "green pepper",
+                "cheddar cheese",
+                "ground beef",
+                "onion",
+                "dressing",
+                "doritos"
+              ],
+              "nutrition": {
+                "servings": 6,
+                "calories": 650.0,
+                "protein_g": 35.0,
+                "carbs_g": 40.0,
+                "fat_g": 40.0,
+                "fiber_g": 5.0,
+                "estimated": true
+              }
+            },
+            {
+              "id": 101129,
+              "name": "Dad's Mexican Casserole",
+              "minutes": 20,
+              "cuisine": "mexican",
+              "meal_types": [
+                "main"
+              ],
+              "diet_tags": [
+                "gluten-free",
+                "low-carb"
+              ],
+              "carb_level": "low",
+              "n_ingredients": 7,
+              "n_steps": 5,
+              "main_ingredients": [
+                "ground beef",
+                "onion",
+                "ro-tel tomatoes",
+                "cream of mushroom soup",
+                "enchilada sauce",
+                "doritos",
+                "cheddar cheese"
+              ],
+              "nutrition": {
+                "servings": 8,
+                "calories": 600.0,
+                "protein_g": 32.0,
+                "carbs_g": 50.0,
+                "fat_g": 35.0,
+                "fiber_g": 4.0,
+                "estimated": true
+              }
+            }
+          ],
+          "trace_id": "f955bda4cbd2117674c49a62ffdffa0f"
+        }
+      ],
+      "judge": {
+        "relevance": 3,
+        "refinement": 2,
+        "language": 4,
+        "faithfulness": 5,
+        "helpfulness": 3,
+        "rationale": "The assistant was faithful to the provided candidate data in both turns. However, when the user asked for dishes with fewer carbohydrates, the assistant presented options with 40–50 g of carbs, which is actually higher than the initial suggestions (30–40 g). While the backend tagged these as low-carb, it fails the user's refinement goal. Language is generally good German, with a minor grammatical error in 'Vaters mexikanische Auflauf' (should be 'mexikanischer').",
+        "mean": 3.4,
+        "passed": false
+      }
+    }
+  ]
+}

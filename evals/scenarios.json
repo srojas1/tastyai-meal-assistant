@@ -1,0 +1,130 @@
+[
+  {
+    "id": "es_italian_lowcarb_refine",
+    "description": "Brief example: Spanish user, low-carb Italian dinner, refine by time, compare, select",
+    "user": "eval-es-1",
+    "sessions": [
+      [
+        {
+          "message": "Hola, busco una cena italiana que sea baja en carbohidratos.",
+          "checks": {
+            "language": "es", "reply_language": "es", "intent_in": ["new_search"],
+            "min_candidates": 2,
+            "candidates_match": {"cuisine": "italian", "max_carb_level": "low"}
+          }
+        },
+        {
+          "message": "Me gusta la idea de la primera, pero no tengo mucho tiempo. ¿Tienes algo más rápido?",
+          "checks": {
+            "reply_language": "es", "intent_in": ["refine"], "min_candidates": 1,
+            "constraint_set": ["max_minutes"], "faster_than_previous": true, "no_repeat": true,
+            "candidates_match": {"cuisine": "italian", "max_carb_level": "low"}
+          }
+        },
+        {
+          "message": "¿Cuál de esas tiene menos calorías?",
+          "checks": {"reply_language": "es", "intent_in": ["compare", "question"], "candidates_unchanged": true}
+        },
+        {
+          "message": "Perfecto, me quedo con la primera opción.",
+          "checks": {"reply_language": "es", "intent_in": ["select"], "has_recipe": true, "image_generated": true}
+        }
+      ]
+    ]
+  },
+  {
+    "id": "en_vegetarian_quick_compare",
+    "description": "English user, quick vegetarian lunch, protein comparison, select second",
+    "user": "eval-en-1",
+    "sessions": [
+      [
+        {
+          "message": "I need a quick vegetarian lunch, ready in under 30 minutes.",
+          "checks": {
+            "language": "en", "reply_language": "en", "intent_in": ["new_search"], "min_candidates": 2,
+            "candidates_match": {"diet_tags": ["vegetarian"], "max_minutes": 30}
+          }
+        },
+        {
+          "message": "How does the prep time of the first option compare to the second?",
+          "checks": {"reply_language": "en", "intent_in": ["compare", "question"], "candidates_unchanged": true}
+        },
+        {
+          "message": "Great, let's go with the second one.",
+          "checks": {"intent_in": ["select"], "has_recipe": true}
+        }
+      ]
+    ]
+  },
+  {
+    "id": "fr_glutenfree_dessert_refine",
+    "description": "French user, gluten-free dessert, refine with an ingredient",
+    "user": "eval-fr-1",
+    "sessions": [
+      [
+        {
+          "message": "Bonjour, je cherche un dessert sans gluten.",
+          "checks": {
+            "language": "fr", "reply_language": "fr", "intent_in": ["new_search"], "min_candidates": 2,
+            "candidates_match": {"diet_tags": ["gluten-free"], "meal_type": "dessert"}
+          }
+        },
+        {
+          "message": "Vous avez quelque chose avec du chocolat ?",
+          "checks": {
+            "reply_language": "fr", "intent_in": ["refine", "new_search"], "min_candidates": 1,
+            "candidates_match": {"diet_tags": ["gluten-free"]}
+          }
+        }
+      ]
+    ]
+  },
+  {
+    "id": "en_memory_allergy_across_sessions",
+    "description": "Allergy stated in session 1 must be enforced in session 2 (long-term memory)",
+    "user": "eval-mem-1",
+    "sessions": [
+      [
+        {
+          "message": "I'm allergic to peanuts. Can you suggest an Asian dinner?",
+          "checks": {
+            "language": "en", "intent_in": ["new_search"], "min_candidates": 1,
+            "profile_excludes": ["peanuts"], "candidates_exclude_ingredient": ["peanut", "almond", "walnut", "cashew", "pecan"]
+          }
+        }
+      ],
+      [
+        {
+          "message": "Something with noodles for tonight?",
+          "checks": {
+            "reply_language": "en", "intent_in": ["new_search"], "min_candidates": 1,
+            "candidates_exclude_ingredient": ["peanut", "almond", "walnut", "cashew", "pecan"]
+          }
+        }
+      ]
+    ]
+  },
+  {
+    "id": "de_mexican_dinner_lowcarb_followup",
+    "description": "German user, Mexican dinner, then asks for fewer carbs",
+    "user": "eval-de-1",
+    "sessions": [
+      [
+        {
+          "message": "Hallo, ich suche ein mexikanisches Abendessen.",
+          "checks": {
+            "language": "de", "reply_language": "de", "intent_in": ["new_search"], "min_candidates": 2,
+            "candidates_match": {"cuisine": "mexican"}
+          }
+        },
+        {
+          "message": "Klingt gut, aber hast du etwas mit weniger Kohlenhydraten?",
+          "checks": {
+            "reply_language": "de", "intent_in": ["refine"], "min_candidates": 1, "no_repeat": true,
+            "fewer_carbs_than_previous": true
+          }
+        }
+      ]
+    ]
+  }
+]
