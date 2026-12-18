@@ -145,7 +145,8 @@ async def main_async(args) -> int:
     total = sum(r["checks_total"] for r in results)
     passed = sum(r["checks_passed"] for r in results)
     check_rate = passed / total if total else 0.0
-    judged = [r["judge"] for r in results if "judge" in r]
+    # A scenario that crashed before reaching the judge counts as a judge failure
+    judged = [] if args.no_judge else [r.get("judge") or {"passed": False} for r in results]
     judge_rate = sum(j["passed"] for j in judged) / len(judged) if judged else 1.0
 
     table = Table(title=f"TastyAI evals (run {run_id})", header_style="bold bright_yellow")
