@@ -1,43 +1,36 @@
 # Specs
 
-The brief asks for specs that are **written by hand** and that show the **building process**,
-not only the final state. Write them here, one stage at a time, and commit each stage before
-the code for it so the git history shows spec → implementation → revised spec.
+Specs that describe how TastyAI was built, stage by stage, in an OpenSpec-like format.
 
-Suggested layout (OpenSpec-style: a living `specs/` for current truth, and `changes/` for
-each step):
+> **How these were produced:** the specs were written after a first implementation pass,
+> reconstructing the build from the project's real history: live chat tests, the data-quality
+> findings, and the three eval runs in `evals/baselines/`. Each change records what was asked
+> for, the decisions taken, and an **Outcome** section with what broke in testing and how the
+> spec changed as a result. They document the process rather than claim to precede it.
 
-```
-specs/
-  project.md                 # vision, scope, constraints (budget, models, deliverables)
-  capabilities/              # current truth, updated as changes land
-    data-pipeline.md
-    recipe-catalogue-mcp.md
-    search-agent.md
-    orchestrator.md
-    memory.md
-    observability-evals.md
-  changes/
-    001-data-pipeline/       proposal.md, tasks.md, decisions.md
-    002-catalogue-mcp/
-    003-search-agent/
-    004-orchestrator/
-    005-memory/
-    006-image-and-formatting/
-    007-observability-evals/
-    008-<things you changed after testing>/
-```
+- [`project.md`](project.md): vision, scope, constraints, deliverables and the list of stages.
+- [`changes/`](changes/): one file per change, in build order.
 
-Template for each change:
+| # | Change |
+|---|---|
+| 001 | [Data pipeline](changes/001-data-pipeline.md) |
+| 002 | [Recipe catalogue MCP server](changes/002-recipe-catalogue-mcp.md) |
+| 003 | [Recipe search agent](changes/003-search-agent.md) |
+| 004 | [Orchestrator and conversation flow](changes/004-orchestrator.md) |
+| 005 | [Memory](changes/005-memory.md) |
+| 006 | [Presentation and faithfulness](changes/006-presentation-and-faithfulness.md) |
+| 007 | [Image generation](changes/007-image-generation.md) |
+| 008 | [Observability](changes/008-observability.md) |
+| 009 | [Evals and CI](changes/009-evals-and-ci.md) |
+| 010 | [Nutrition constraints](changes/010-nutrition-constraints.md) |
+
+Each change follows the same template:
 
 ```markdown
 # <NNN> <title>
-
 ## Why
-## What changes (requirements, with acceptance scenarios)
-- GIVEN ... WHEN ... THEN ...
-## Design notes / decisions (and alternatives rejected)
+## Requirements   (GIVEN / WHEN / THEN)
+## Design decisions   (and alternatives rejected)
 ## Tasks
-- [ ] ...
-## Outcome (filled after implementing: what worked, what you had to revise)
+## Outcome   (what testing revealed and what changed)
 ```
