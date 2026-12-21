@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 data/raw/*
 data/processed/*
+!data/processed/data_report.json
 data/images/*
 data/state/*
 evals/reports/*

@@ -1,0 +1,80 @@
+{
+  "rows_read": 2231142,
+  "rows_valid_unique": 1944945,
+  "dropped": {
+    "step_count_out_of_range": 200908,
+    "duplicate": 47523,
+    "ingredient_count_out_of_range": 34263,
+    "invalid_title": 3503,
+    "duplicate_across_shards": 1317
+  },
+  "valid_by_cuisine": {
+    "unknown": 1578357,
+    "italian": 138447,
+    "mexican": 79829,
+    "french": 34047,
+    "chinese": 25893,
+    "indian": 21333,
+    "greek": 12963,
+    "cajun": 11463,
+    "japanese": 10043,
+    "spanish": 9820,
+    "middle eastern": 8986,
+    "thai": 7479,
+    "latin american": 4456,
+    "korean": 1829
+  },
+  "seconds_per_shard": [
+    107.8,
+    108.0,
+    91.3,
+    92.5,
+    107.3,
+    96.9,
+    99.1,
+    93.1,
+    91.1,
+    91.0,
+    91.5,
+    92.1
+  ],
+  "rows_selected": 15000,
+  "selected_cuisines": {
+    "unknown": 1072,
+    "mexican": 1072,
+    "italian": 1072,
+    "cajun": 1072,
+    "spanish": 1072,
+    "french": 1072,
+    "chinese": 1071,
+    "indian": 1071,
+    "latin american": 1071,
+    "greek": 1071,
+    "japanese": 1071,
+    "thai": 1071,
+    "middle eastern": 1071,
+    "korean": 1071
+  },
+  "selected_meal_types": {
+    "main": 11663,
+    "dessert": 1151,
+    "soup": 1137,
+    "salad": 838,
+    "breakfast": 673,
+    "bread": 532,
+    "appetizer": 442,
+    "drink": 126
+  },
+  "selected_diet_tags": {
+    "gluten-free": 8212,
+    "dairy-free": 7982,
+    "vegetarian": 5410,
+    "low-carb": 2874,
+    "vegan": 1692
+  },
+  "selected_carb_levels": {
+    "high": 10267,
+    "low": 2874,
+    "medium": 1859
+  }
+}
