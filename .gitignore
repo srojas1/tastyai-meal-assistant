@@ -13,3 +13,4 @@ evals/reports/*
 !data/**/.gitkeep
 !evals/reports/.gitkeep
 .DS_Store
+data/models/*

@@ -24,3 +24,21 @@ def test_candidates_match_reports_violations():
     ctx = TurnContext(state=state, prev_state=None, reply="", latency_s=1)
     [result] = run_checks(ctx, {"candidates_match": {"max_carb_level": "low", "max_minutes": 30}})
     assert not result["passed"] and "carb_level=high" in result["detail"] and "minutes=50" in result["detail"]
+
+
+def test_hidden_carbs_in_steps_are_dropped():
+    from tastyai.agents.orchestrator import drop_hidden_carbs
+    stew = {"id": 1, "steps": ["Boil.", "Add 8 oz dry spaghetti, broken."]}
+    salad = {"id": 2, "steps": ["Toss the greens with oil."]}
+    kept, notes = drop_hidden_carbs([stew, salad])
+    assert [r["id"] for r in kept] == [2] and not notes
+    kept, notes = drop_hidden_carbs([stew])  # nothing left: keep it, but say so
+    assert [r["id"] for r in kept] == [1] and notes
+
+
+def test_empty_long_wait_label_adds_no_parentheses():
+    from tastyai.tools.formatting import CandidatePresentation, render_candidates
+    pres = CandidatePresentation(intro="x", items=[], question="?", carbs_label="c",
+                                 protein_label="p", long_wait_label="")
+    out = render_candidates(pres, [{"id": 1, "name": "Roast", "minutes": 445}])
+    assert "~445 min" in out and "()" not in out

@@ -17,6 +17,8 @@ from langchain_mcp_adapters.tools import load_mcp_tools
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from tastyai.config import get_settings
+
 
 class RecipesGateway:
     def __init__(self) -> None:
@@ -28,10 +30,15 @@ class RecipesGateway:
         params = StdioServerParameters(
             command=sys.executable,
             args=["-m", "tastyai.mcp_server"],
-            env=dict(os.environ),
+            env={**os.environ, "HF_HUB_DISABLE_PROGRESS_BARS": "1", "HF_HUB_VERBOSITY": "error",
+                 "TQDM_DISABLE": "1"},
             cwd=os.getcwd(),
         )
-        read, write = await self._stack.enter_async_context(stdio_client(params))
+        # The server's stderr (download messages, logs) goes to a file so it never mixes with the chat
+        log_path = get_settings().state_dir / "mcp_server.log"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        errlog = self._stack.enter_context(open(log_path, "a", encoding="utf-8"))
+        read, write = await self._stack.enter_async_context(stdio_client(params, errlog=errlog))
         self.session = await self._stack.enter_async_context(ClientSession(read, write))
         await self.session.initialize()
         self.tools = await load_mcp_tools(self.session)

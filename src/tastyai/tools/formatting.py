@@ -102,7 +102,8 @@ def render_candidates(pres: CandidatePresentation, candidates: list[dict]) -> st
         name = item.name if item else c["name"]
         why = f" — {item.why}" if item and item.why else ""
         nut = c.get("nutrition") or {}
-        facts = [f"~{c['minutes']} min" + (f" ({pres.long_wait_label})" if c["minutes"] > 180 else "")]
+        wait = pres.long_wait_label.strip()
+        facts = [f"~{c['minutes']} min" + (f" ({wait})" if c["minutes"] > 180 and wait else "")]
         if nut:
             facts += [f"{nut['calories']:.0f} kcal", f"{nut['carbs_g']:.0f} g {pres.carbs_label}",
                       f"{nut['protein_g']:.0f} g {pres.protein_label}"]

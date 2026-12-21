@@ -57,7 +57,8 @@ def get_embedder():
         return HashEmbedder()
     from fastembed import TextEmbedding
 
-    return TextEmbedding(model_name=name)
+    # A fixed cache folder: the default is a temp folder, so the model was downloaded again later
+    return TextEmbedding(model_name=name, cache_dir=str(get_settings().models_dir))
 
 
 def _as_list(vec) -> list[float]:

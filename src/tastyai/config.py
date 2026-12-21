@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     # Local state
     state_dir: Path = Path("data/state")
     images_dir: Path = Path("data/images")
+    models_dir: Path = Path("data/models")
 
     # Agent budgets
     search_agent_max_iterations: int = 4

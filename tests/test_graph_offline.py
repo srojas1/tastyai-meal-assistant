@@ -92,7 +92,8 @@ async def test_full_conversation_and_long_term_memory(app_env, monkeypatch):
         assert r3["state"]["candidates"] == s2["candidates"]  # comparison does not re-search
 
         r4 = await app.chat("Quiero el pollo a la parmesana", "t1", "u1")
-        assert r4["reply"].startswith("¡Buena elección!\n\n## ES Quick Skillet Chicken Parmesan")
+        # the title is the name the user saw in the list they chose from
+        assert r4["reply"].startswith("¡Buena elección!\n\n## Quick Skillet Chicken Parmesan")
         assert "kcal" in r4["reply"]
         profile = r4["state"]["profile"]
         assert profile["exclude_ingredients"] == ["peanuts"]

@@ -106,6 +106,8 @@ request (time, carbs, calories, protein), then ask which one they like.
 LOCALIZE_PROMPT = """Translate this recipe into the language with ISO 639-1 code '{language}'.
 Keep the order and every quantity of ingredients and steps; use natural culinary terms for that locale.
 Translate the dish name naturally. Add one short practical tip. Also translate the labels.
+The dish takes about {minutes} minutes. The user's message was: "{message}".
+If that message mentions time, say in the intro that it takes about {minutes} minutes. Use no other facts.
 
 {recipe}"""
 
@@ -200,6 +202,23 @@ def apply_nutrition_limits(candidates: list[dict], constraints: Constraints, k: 
     return closest, [f"no option under {limits[0][1]:.0f} {key.replace('_g', ' g')}; showing the lowest found"]
 
 
+# Starches that a step can add even when the ingredient list does not show them
+# (e.g. "add 8 oz of dry spaghetti"). Checked on the steps of low-carb candidates.
+STEP_CARBS = re.compile(
+    r"\b(pasta|spaghetti|spagetti|noodles?|macaroni|penne|fettuc+ine|fettucini|linguine|linguini|rice|"
+    r"bread|buns?|rolls|potato(es)?|tortillas?|couscous|lasagna|orzo|ziti|rigatoni|tortellini|ravioli|"
+    r"gnocchi|vermicelli|crackers)\b", re.I)
+
+
+def drop_hidden_carbs(recipes: list[dict]) -> tuple[list[dict], list[str]]:
+    """For low-carb searches: remove recipes whose steps add pasta, rice, bread, etc.
+    If that removes everything, keep the originals and say so."""
+    kept = [r for r in recipes if not STEP_CARBS.search(" ".join(r.get("steps") or []))]
+    if kept or not recipes:
+        return kept, []
+    return recipes, ["every low-carb match adds a starch in its steps; showing them anyway"]
+
+
 def _recent(messages: list) -> list:
     return list(messages[-HISTORY_WINDOW:])
 
@@ -286,20 +305,28 @@ def build_graph(deps: Deps, checkpointer=None):
 
         k = get_settings().candidates_per_turn
         numeric = constraints.max_carbs_g is not None or constraints.max_calories is not None
-        # Over-fetch: duplicates are removed below, and nutrition limits are applied after estimation
-        fetch = k * 3 if numeric else k + 2
+        low_carb = "low-carb" in constraints.diet_tags or constraints.max_carbs_g is not None
+        # Over-fetch: duplicates, hidden starches and nutrition limits are removed below
+        fetch = k * 3 if (numeric or low_carb) else k + 2
         brief = format_brief(constraints, last_user, exclude_ids, profile, mode=analysis["intent"], k=fetch)
         outcome = await run_search_agent(search_agent, brief, config, k=fetch)
 
         summaries = (await deps.gateway.call("get_recipe_summaries", {"recipe_ids": outcome.recipe_ids}))["results"]
         summaries = dedupe_by_name(summaries)
-        if not numeric:
+        if not (numeric or low_carb):
             summaries = summaries[:k]  # only pay nutrition estimation for what will be shown
         recipes = [
             (await deps.gateway.call("get_recipe", {"recipe_id": s["id"]})).get("recipe")
             for s in summaries
         ]
         recipes = [r for r in recipes if r]
+        carb_notes: list[str] = []
+        if low_carb:
+            recipes, carb_notes = drop_hidden_carbs(recipes)
+            keep = {r["id"] for r in recipes}
+            summaries = [s for s in summaries if s["id"] in keep]
+            if not numeric:
+                summaries, recipes = summaries[:k], [r for r in recipes if r["id"] in {s["id"] for s in summaries[:k]}]
         nutrition = await estimate_nutrition(recipes, deps.nutrition, config) if recipes else {}
         candidates = []
         for s in summaries:
@@ -311,7 +338,7 @@ def build_graph(deps: Deps, checkpointer=None):
             "candidates": candidates,
             "shown_ids": list(dict.fromkeys((state.get("shown_ids") or []) + [c["id"] for c in candidates])),
             "search_notes": outcome.notes,
-            "relaxed_constraints": outcome.relaxed_constraints + relaxed,
+            "relaxed_constraints": outcome.relaxed_constraints + relaxed + carb_notes,
             "selected_recipe": None,
             "image_path": None,
             "image_status": None,
@@ -322,6 +349,8 @@ def build_graph(deps: Deps, checkpointer=None):
         language = state["language"]
         recipe = (await deps.gateway.call("get_recipe", {"recipe_id": rid}))["recipe"]
         nutrition = (await estimate_nutrition([recipe], deps.nutrition, config)).get(rid)
+        shown_name = next((c.get("display_name") for c in state.get("candidates") or [] if c["id"] == rid), None)
+        last_user = next((m.content for m in reversed(state["messages"]) if isinstance(m, HumanMessage)), "")
 
         async def localize() -> LocalizedRecipe:
             if language == "en":
@@ -329,7 +358,8 @@ def build_graph(deps: Deps, checkpointer=None):
             payload = {k: recipe[k] for k in ("name", "ingredients", "steps")}
             try:
                 return await localize_llm.ainvoke(
-                    LOCALIZE_PROMPT.format(language=language, recipe=json.dumps(payload, ensure_ascii=False)),
+                    LOCALIZE_PROMPT.format(language=language, minutes=recipe["minutes"], message=last_user,
+                                           recipe=json.dumps(payload, ensure_ascii=False)),
                     config,
                 )
             except Exception:  # never lose the recipe over a translation failure
@@ -342,6 +372,8 @@ def build_graph(deps: Deps, checkpointer=None):
             ),
         )
         image = ImageResult(**image_out)
+        if shown_name:  # same name as in the list the user chose from
+            localized.title = shown_name
         markdown = render_recipe_markdown(localized, recipe["minutes"], nutrition)
         return {
             "selected_recipe": {"id": rid, "name": recipe["name"], "title": localized.title, "markdown": markdown,
@@ -376,7 +408,9 @@ def build_graph(deps: Deps, checkpointer=None):
         if intent in ("new_search", "refine") and candidates:
             # Faithfulness by construction: the model only phrases; names/numbers come from data
             pres = await presenter.ainvoke([system, *_recent(state["messages"])], config)
-            return {"messages": [AIMessage(render_candidates(pres, candidates))]}
+            names = {item.id: item.name for item in pres.items}
+            shown = [{**c, "display_name": names.get(c["id"], c["name"])} for c in candidates]
+            return {"messages": [AIMessage(render_candidates(pres, candidates))], "candidates": shown}
         reply = await responder.ainvoke([system, *_recent(state["messages"])], config)
         content = reply.content if isinstance(reply.content, str) else str(reply.content)
         return {"messages": [AIMessage(content)]}
