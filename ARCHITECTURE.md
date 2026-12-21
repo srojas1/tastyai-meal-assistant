@@ -1,13 +1,19 @@
 # TastyAI – Architecture
 
-> Draft. Review every decision and rewrite it in your own words before submitting.
-
 ## 1. Overview
 
 TastyAI is a conversational meal recommender. A user writes in any language. The assistant
 suggests 2–3 recipes from the RecipeNLG catalogue and handles follow-ups ("something faster",
 "which has fewer carbs?"). When the user picks one, it returns the full structured recipe and an
 AI-generated image, all in the user's language.
+
+The design rests on one rule learned in testing: **a model chooses and phrases, code enforces.**
+Everything that must be true (which recipes exist, their numbers, time limits, allergies) is
+checked or rendered in code; prompts only shape wording and judgement. §5 lists those
+guardrails and the failures that made each one necessary.
+
+Graph diagrams of the orchestrator and the search agent: [`docs/graph.md`](docs/graph.md)
+(PNG: `docs/graph.png`, `docs/search_agent.png`).
 
 ```mermaid
 flowchart LR
@@ -46,7 +52,8 @@ plain function (deterministic transformation).
 | **Orchestrator** | Agent (coordinator) | Owns the conversation and its state. Interprets each turn (intent, constraint delta, selection, language) and decides which path to run. It is a graph with LLM-driven routing, not a free-form loop, because the set of possible actions is small and known. |
 | **Recipe Search Agent** | **Agent (genuinely agentic)** | Retrieval quality depends on decisions nobody can script up front: which filters are hard and which are soft, how to phrase the semantic query, whether the results are good enough, and what to relax (and in what order) when they are not. It runs an LLM → tool → LLM loop with an iteration budget, then returns a structured outcome. |
 | Recipe catalogue (search, get, summaries) | Tools behind **MCP** | Pure data access. See §4. |
-| Nutrition estimation | Function + cache | One structured LLM call with nothing to decide. Batched per turn and cached per recipe id. |
+| Nutrition estimation | Function + cache | One structured LLM call with nothing to decide. Batched per turn, only for the candidates that will be shown, and cached per recipe id. |
+| Candidate presentation | Function (LLM phrases, code renders) | The model translates names and writes one line per candidate; names, times and numbers are rendered from data. |
 | Image generation | Tool | A single external call. Invoked deterministically for the chosen recipe only, and cached. |
 | Translation of the final recipe | Function (LLM structured output) | Pure transformation. Skipped entirely for English users. |
 | Markdown rendering | Function (code) | Numbers (time, nutrition) never go through an LLM, so translation can't corrupt them. |
@@ -93,6 +100,10 @@ What this buys:
 - **Isolation.** The vector DB client and the ~130 MB embedding model live outside the agent
   process, and the backing store can change (Qdrant → pgvector) without touching agent code.
 - **Self-describing tools.** Typed arguments and docstrings are the tool schema the agent sees.
+- **A good place for catalogue knowledge.** The server maps nationalities the catalogue doesn't
+  have to the closest bucket (peruvian → latin american), keeping the nationality as a semantic
+  signal. When a search returns nothing, it also adds a `hint` saying how many matches each filter
+  is blocking, which gives the agent evidence for what to relax.
 
 Where MCP was **not** used, and why:
 - Image generation: it is a single HTTP call used by one caller. An MCP server would add a hop
@@ -100,7 +111,22 @@ Where MCP was **not** used, and why:
 - Profiles and checkpoints: these are app-internal state with transactional needs, so they stay
   in-process.
 
-## 5. Data pipeline
+## 5. Guardrails in code
+
+Each guardrail below was added after a prompt-only rule failed in a live test or an eval run.
+
+| Guardrail | Where | Failure that made it necessary |
+|---|---|---|
+| Time limits need a quote from the user (`time_evidence`); otherwise the limit is dropped and the reason is logged in the trace | `orchestrator.ground_time_constraint` | For "una cena italiana baja en carbohidratos", the model added `max_minutes: 30` even after a stricter prompt rule. |
+| The candidate list is rendered by code; unknown ids are dropped | `formatting.render_candidates` | The search returned real Peruvian recipes, but the responder answered with Causa, Lomo Saltado and Anticuchos, none of them in the catalogue. |
+| After a selection, no free-form LLM call: intro + rendered recipe + image | `orchestrator.respond` | The responder wrote its own invented recipe above the real one. |
+| The agent's ids are validated against the ids its tools returned | `search_agent.finalize` | Defensive: an agent can name ids it never saw. |
+| Conservative allergen expansion (peanut → peanut products + tree nuts; shellfish, fish, egg, dairy, soy, sesame groups) | `orchestrator.expand_allergens` | Eval run 2: a peanut-allergic user was offered a noodle salad with almonds and walnuts. |
+| Per-serving nutrition limits (`max_carbs_g`, `max_calories`) applied after estimation, over-fetching first | `orchestrator.apply_nutrition_limits` | Eval run 1: "fewer carbs" returned options with more estimated grams, because the heuristic labelled them `low`. |
+| Candidates deduplicated by name | `orchestrator.dedupe_by_name` | Two "Ramen Noodle Salad" options shown together. |
+| Strict structured-output schemas with fixed fields only | `formatting.Labels` | A free-form `dict` field made selection fail with HTTP 400. |
+
+## 6. Data pipeline
 
 RecipeNLG has 2.2M rows. It has no cooking time, nutrition, cuisine or meal type, and it
 contains duplicates and malformed rows. The pipeline (`src/tastyai/data/clean.py`) does this:
@@ -147,19 +173,25 @@ selection. On a 4-core machine the full 2.2M rows take about 6 minutes.
 | Dropped (step count / duplicates / ingredient count / title) | 200,908 / ~48.8k / 34,263 / 3,503 |
 | Selected | 15,000 (round-robin across 14 cuisine buckets) |
 
-## 6. Multilingual behaviour
+## 7. Multilingual behaviour
 
 The session language is fixed from the first message (ISO 639-1, detected inside
-`understand`). The catalogue and the search agent work in English. The responder writes in the
-session language. The final recipe is translated through structured output, with code-rendered
-numbers.
+`understand`). The catalogue and the search agent work in English. Replies are written in the
+session language: candidate names and one-line reasons are translated by the model, and the
+facts beside them are rendered by code. The final recipe is translated through structured output
+(text and UI labels), with code-rendered numbers. If the translation fails, the recipe is shown
+in English rather than lost. Tested in Spanish, English, French and German, including slang
+("un cevichito pueser" is resolved as a selection).
 
-## 7. Observability and evaluation
+## 8. Observability and evaluation
 
 - **Tracing:** a Langfuse `CallbackHandler` is attached to every graph invocation. Each turn is
   one trace containing the orchestrator nodes, the search agent's iterations, MCP tool calls
   and every LLM generation, with tokens, cost and latency. Traces are grouped by
-  `session_id = thread_id` and `user_id`. Image generation is traced with `@observe`.
+  `session_id = thread_id` and `user_id`. Every step has a descriptive name (`analyze_turn`,
+  `search_agent_think`, `search_agent_final_answer`, `estimate_nutrition`, `localize_recipe`,
+  `present_candidates`, `write_reply`, `generate_dish_image`). Image generation is wrapped as a
+  runnable so it nests inside `present_recipe`. A selection turn costs about $0.001 and 4k tokens.
 - **Deterministic evals** (`evals/checks.py`): these assert on structured state, so they stay
   stable across model changes. Examples: the session language, the language of the reply,
   intent, candidates satisfying every constraint, refinement actually being faster or lower in
@@ -175,34 +207,70 @@ numbers.
 - **Offline end-to-end test:** `tests/test_graph_offline.py` runs the real graph, MCP server,
   embedded Qdrant, checkpointer and profile store with a scripted fake LLM, so wiring
   regressions are caught for free.
+- **Results across iterations** (snapshots in [`evals/baselines/`](evals/baselines/)):
 
-## 8. Models and cost discipline
+| Run | Checks | Judge pass | What it showed |
+|---|---|---|---|
+| 1 | 57/57 | 4/5 | The judge caught what the checks missed: "fewer carbs" returned *more* estimated grams; candy suggested for a lunch. |
+| 2 | 57/57 | 4/5 | German 3.4 → 4.6 and vegetarian 4.2 → 4.8 after the fixes. New finding: tree nuts for a peanut allergy, duplicate names. |
+| 3 | 57/57 | 5/5 | All scenarios pass; memory scenario 3.0 → 5.0. |
+
+  The first CI run exposed a bug in the runner itself: every scenario crashed (the secrets were
+  added after the job started), yet the report showed a 100% judge pass rate, because crashed
+  scenarios were not counted. They now count as failures. CI is green on `main`.
+
+## 9. Models and cost discipline
 
 | Role | Default model (OpenRouter) | Notes |
 |---|---|---|
 | Orchestrator (understand, nutrition, translation) | `openai/gpt-4o-mini` | Structured output, cheap |
 | Search agent | `openai/gpt-4o-mini` | Tool calling |
 | Responder | `openai/gpt-4o-mini` | temperature 0.4 |
-| Judge | `google/gemini-2.5-flash` | Different family from the app models |
-| Image | `google/gemini-2.5-flash-image-preview` | Final recipe only, cached |
+| Judge | `google/gemini-3.8-flash` | Different family from the app models |
+| Image | `google/gemini-2.5-flash-image` | Final recipe only, cached; via OpenRouter's images endpoint |
 | Embeddings | `BAAI/bge-small-en-v1.5` (local) | $0 |
 
 Cost levers: local embeddings, an iteration budget on the agent, structured state instead of
-long histories, batched and cached nutrition, translation skipped for English, images cached per
-recipe and turned off in CI.
+long histories, nutrition estimated only for shown candidates (batched and cached), translation
+skipped for English, no free-form call after a selection, images cached per recipe and turned off
+in CI.
 
-## 9. Key technologies
+Model ids change: during development the judge model was retired (HTTP 404), and OpenRouter
+moved image generation to a dedicated endpoint. Every model id is a setting (`.env`), and the eval
+runner treats a judge outage as a failed score rather than a crash.
+
+## 10. Key technologies
 
 LangGraph (orchestration, checkpointing), LangChain OpenAI client (via OpenRouter), MCP Python
 SDK (FastMCP) + `langchain-mcp-adapters`, Qdrant + FastEmbed, Langfuse, pytest, GitHub Actions,
 uv.
 
-## 10. Methodology and challenges
+## 11. Methodology and challenges
 
-- *To fill in:* the spec-driven process (see `specs/`), and what changed between iterations.
-- *Challenge — no structured metadata in RecipeNLG:* solved with deterministic derivation plus
-  lazy LLM enrichment. Accuracy trade-offs are documented above.
-- *Challenge — refinement relative to previous suggestions:* solved by giving `understand` the
-  candidates' data so it emits absolute constraints, and by excluding already-shown ids.
-- *Challenge — hallucinated recipe ids from the agent:* the outcome is validated against the ids
-  actually returned by the tools.
+**Process.** The system was built in stages (data, MCP catalogue, search agent, orchestrator,
+memory, presentation, image, observability, evals/CI), each tested live in the terminal chat and
+then by the eval suite. The specs in [`specs/`](specs/) record each stage: requirements, decisions
+with the alternatives rejected, and an *Outcome* section with what testing revealed and how the
+spec changed. They were written after the first implementation pass, from the project's real
+history, so they document the process rather than claim to precede it.
+
+**Main challenges and how they were solved**
+
+- *No structured metadata in RecipeNLG:* deterministic derivation at zero cost, plus lazy LLM
+  nutrition for the recipes users actually see.
+- *Incomplete `NER` column:* detection reads NER, the raw ingredient lines and the title; the
+  allergen filter index covers the raw lines too.
+- *Models inventing constraints and dishes:* moved from prompt rules to code guardrails (§5).
+- *Refinement relative to previous suggestions:* `understand` sees the candidates' data and emits
+  absolute values (minutes, carb grams); already-shown ids are excluded.
+- *Cuisines users name that the catalogue lacks:* normalisation and blocking-filter hints in the
+  MCP server, instead of a longer agent prompt.
+- *Heuristic labels vs numbers users read:* checks and filters compare estimated grams, not
+  labels.
+- *Provider drift (retired models, new endpoints, account balance for images):* model ids are
+  configuration, failures are visible (localised notice for the user, reason in the trace) and
+  never crash the conversation.
+
+**Known limitations.** Times and nutrition are estimates, and cuisine and diet labels come from
+keyword heuristics, so some misclassifications remain. The CI evals run on a 3k-recipe subset, so
+their options can differ from a local run on 15k. There is no web UI; the demo uses a terminal chat.
